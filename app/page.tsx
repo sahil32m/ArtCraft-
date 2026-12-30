@@ -9,7 +9,7 @@ const ModelViewer = dynamic(() => import("@/components/ModelViewer"), { ssr: fal
 type ModelType = "car" | "chair" | "headphones" | "object";
 
 export default function Home() {
-  const [prompt, setPrompt] = useState("A futuristic electric sports car with smooth aerodynamic curves");
+  const [prompt, setPrompt] = useState("A detailed white Toyota Fortuner Legender SUV, black roof, sharp split LED headlights, bold front grille, alloy wheels and realistic proportions");
   const [modelType, setModelType] = useState<ModelType>("car");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("Describe an object to create a preview.");
@@ -38,9 +38,9 @@ export default function Home() {
   function downloadNote() {
     const note = [
       "ArtCraft preview export",
-      "This is a starter preview recipe, not a production 3D mesh.",
+      "This is a procedural Legender-inspired preview, not a manufacturer-accurate production mesh.",
       "Prompt: " + prompt,
-      "Preview type: " + modelType,
+      "Preview type: Toyota Fortuner Legender-inspired SUV (" + modelType + ")",
       "Connect a text/image-to-3D provider to export GLB/GLTF geometry.",
     ].join("\n");
     const blob = new Blob([note], { type: "text/plain" });
@@ -86,7 +86,7 @@ export default function Home() {
             <section className="panel preview-panel">
               <div className="preview-header"><div><h2>3D Preview</h2><p>Interactive viewport · orbit to inspect</p></div><span className="live-dot">PREVIEW</span></div>
               <ModelViewer modelType={modelType} />
-              <div className="preview-footer"><div className="model-label"><span className="model-dot" /><div><b>{modelType === "car" ? "Vehicle concept" : modelType === "chair" ? "Furniture concept" : modelType === "headphones" ? "Product concept" : "3D object concept"}</b><small>Starter geometry · editable preview</small></div></div><button className="export-button" onClick={downloadNote}><Download size={15} /> Export info</button></div>
+              <div className="preview-footer"><div className="model-label"><span className="model-dot" /><div><b>{modelType === "car" ? "Toyota Fortuner Legender" : modelType === "chair" ? "Furniture concept" : modelType === "headphones" ? "Product concept" : "3D object concept"}</b><small>Legender-inspired procedural 3D model</small></div></div><button className="export-button" onClick={downloadNote}><Download size={15} /> Export info</button></div>
             </section>
           </div>
 
